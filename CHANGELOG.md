@@ -5,6 +5,22 @@ All notable changes to the Voice Broadcast integration are documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to Semantic Versioning.
 
+## [0.2.2] - 2026-12-01
+
+Card: visible background for the Stop button and the Assist row; color CSS variables.
+
+### Changed
+
+- **Stop button**: orange background (`--vb-stop-background`, default `#ff9800`) with dark
+  text/icon (`--vb-stop-color`, default `#1f1f1f`) and a slightly darker hover/active state.
+- **Assist row**: light green background (`--vb-assist-background`, default `#c8e6c9`) and
+  border (`--vb-assist-border`, default `#81c784`), readable text (`--vb-assist-color`,
+  default `#1b5e20`) and microphone icon (`--vb-assist-icon-color`, default `#2e7d32`),
+  plus a darker green pressed state.
+- All colors are overridable with the CSS custom properties above (see `docs/CARD.md`).
+- Added `scripts/check_contrast.py` (WCAG contrast checks) and `tests/test_card_styles.mjs`.
+- Version bumped to `0.2.2`.
+
 ## [0.2.1] - 2026-11-16
 
 Dashboard card updated to the approved UI layout (header chip with selected count,
