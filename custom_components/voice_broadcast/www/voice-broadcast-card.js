@@ -1,4 +1,4 @@
-const VERSION = "0.2.1";
+const VERSION = "0.2.2";
 
 const AUTO_PIPELINE = "auto";
 
@@ -167,6 +167,15 @@ ha-card.vb { display: block; overflow: hidden; padding-bottom: 16px; color: var(
 .vb-btn.primary { background: var(--primary-color); border-color: var(--primary-color);
   color: var(--text-primary-color, #fff); }
 .vb-btn.grow { flex: 1; }
+.vb-btn.stop {
+  background: var(--vb-stop-background, #ff9800);
+  border-color: var(--vb-stop-background, #ff9800);
+  color: var(--vb-stop-color, #1f1f1f);
+  font-weight: 500;
+}
+.vb-btn.stop ha-icon { color: var(--vb-stop-color, #1f1f1f); }
+.vb-btn.stop:not(:disabled):hover,
+.vb-btn.stop:not(:disabled):active { filter: brightness(0.92); }
 .vb-vol { display: flex; align-items: center; gap: 12px; padding: 0 14px 14px; }
 .vb-vol ha-icon { color: var(--secondary-text-color); flex: none; }
 .vb-vol input[type=range] { flex: 1; min-width: 0; accent-color: var(--primary-color); height: 28px; }
@@ -213,11 +222,12 @@ ha-card.vb { display: block; overflow: hidden; padding-bottom: 16px; color: var(
 .vb-tts textarea:focus { outline: 2px solid var(--primary-color); outline-offset: 0; }
 .vb-tts-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .vb-assist { position: relative; overflow: hidden; margin-top: 10px;
-  border: 1px solid var(--divider-color); border-radius: 10px; }
-.vb-assist:active { background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
+  border: 1px solid var(--vb-assist-border, #81c784); border-radius: 10px;
+  background: var(--vb-assist-background, #c8e6c9); }
+.vb-assist:active { background: color-mix(in srgb, var(--vb-assist-background, #c8e6c9) 86%, #000000); }
 .vb-assist-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; min-height: 52px;
-  color: var(--primary-text-color); }
-.vb-assist-row ha-icon { --mdc-icon-size: 36px; width: 36px; height: 36px; flex: none; color: var(--primary-color); }
+  color: var(--vb-assist-color, #1b5e20); }
+.vb-assist-row ha-icon { --mdc-icon-size: 36px; width: 36px; height: 36px; flex: none; color: var(--vb-assist-icon-color, #2e7d32); }
 .vb-assist-row .name { font-weight: 500; flex: 1; min-width: 0; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; }
 /* The official button card sits invisibly on top and runs the Assist action. */
@@ -705,7 +715,7 @@ class VoiceBroadcastCard extends HTMLElement {
         actions.appendChild(send);
       }
       if (ents.stop) {
-        const stop = el("button", "vb-btn");
+        const stop = el("button", "vb-btn stop");
         stop.type = "button";
         stop.appendChild(icon("mdi:stop"));
         stop.appendChild(document.createTextNode(s.stop));

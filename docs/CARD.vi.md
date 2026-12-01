@@ -79,3 +79,35 @@ Khi cập nhật phiên bản mới của thẻ, trình duyệt hoặc ứng d�
 - **Trên ứng dụng Companion (Android / iOS)**:
   - Vào **Cài đặt** > **Ứng dụng Companion** > **Gỡ lỗi** > **Xóa bộ nhớ đệm giao diện** (Reset frontend cache).
   - Hoặc đóng hẳn ứng dụng và mở lại.
+
+
+---
+
+## Tùy chỉnh màu
+
+Nút Stop và hàng Assist cho phép đổi màu bằng biến CSS, dùng
+[card-mod](https://github.com/thomasloven/lovelace-card-mod) hoặc theme, không cần sửa file card.
+
+| Biến | Mặc định | Áp dụng cho |
+|---|---|---|
+| `--vb-stop-background` | `#ff9800` | Nền và viền nút Stop |
+| `--vb-stop-color` | `#1f1f1f` | Chữ và icon nút Stop |
+| `--vb-assist-background` | `#c8e6c9` | Nền hàng Assist |
+| `--vb-assist-border` | `#81c784` | Viền hàng Assist |
+| `--vb-assist-color` | `#1b5e20` | Chữ hàng Assist |
+| `--vb-assist-icon-color` | `#2e7d32` | Icon micro của hàng Assist |
+
+Ví dụ với `card_mod`:
+
+```yaml
+type: custom:voice-broadcast-card
+card_mod:
+  style: |
+    :host {
+      --vb-stop-background: #ff6d00;
+      --vb-assist-background: #dcedc8;
+      --vb-assist-border: #7cb342;
+    }
+```
+
+Cũng có thể đặt toàn cục trong theme (`themes/*.yaml`).

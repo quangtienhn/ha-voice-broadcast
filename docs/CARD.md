@@ -79,3 +79,36 @@ When updating the card, your browser or the Home Assistant Companion app may cac
 - **Companion App (Android / iOS)**:
   - Go to **Settings** > **Companion App** > **Debugging** > **Reset frontend cache**.
   - Or force-close and restart the app.
+
+
+---
+
+## Customizing colors
+
+The Stop button and the Assist row expose CSS custom properties so you can recolor them
+with [card-mod](https://github.com/thomasloven/lovelace-card-mod) or a theme, without
+editing the card file.
+
+| Variable | Default | Applies to |
+|---|---|---|
+| `--vb-stop-background` | `#ff9800` | Stop button background and border |
+| `--vb-stop-color` | `#1f1f1f` | Stop button text and icon |
+| `--vb-assist-background` | `#c8e6c9` | Assist row background |
+| `--vb-assist-border` | `#81c784` | Assist row border |
+| `--vb-assist-color` | `#1b5e20` | Assist row text |
+| `--vb-assist-icon-color` | `#2e7d32` | Assist row microphone icon |
+
+Example with `card_mod`:
+
+```yaml
+type: custom:voice-broadcast-card
+card_mod:
+  style: |
+    :host {
+      --vb-stop-background: #ff6d00;
+      --vb-assist-background: #dcedc8;
+      --vb-assist-border: #7cb342;
+    }
+```
+
+You can also set them globally in your theme (`themes/*.yaml`).

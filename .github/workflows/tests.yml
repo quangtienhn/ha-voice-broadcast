@@ -23,5 +23,8 @@ jobs:
           node --check custom_components/voice_broadcast/www/voice-broadcast-card.js
           node tests/test_card_display_name.mjs
           node tests/test_card_recording.mjs
+          node tests/test_card_styles.mjs
+      - name: Contrast
+        run: python scripts/check_contrast.py
       - name: Pytest
         run: pytest tests -q --force-enable-socket
